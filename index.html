@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080f25">
+    <title>My Light Curve | 당신은 어떤 변광성인가요?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="space-background" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <button class="logo" onclick="goHome()">
+            ✦ MY LIGHT CURVE
+        </button>
+        <button class="nav-button" onclick="showEncyclopedia()">
+            변광성 도감
+        </button>
+    </header>
+
+    <main>
+
+        <!-- 시작 화면 -->
+        <section id="home-screen" class="screen active">
+
+            <div class="hero">
+
+                <div class="hero-star" aria-hidden="true"></div>
+
+                <p class="eyebrow">
+                    DISCOVER YOUR STELLAR RHYTHM
+                </p>
+
+                <h1>MY LIGHT CURVE</h1>
+
+                <h2>당신은 어떤 변광성인가요?</h2>
+
+                <p class="hero-description">
+                    우주의 모든 별이 같은 방식으로 빛나는 것은 아닙니다.
+                    <br>
+                    당신의 빛은 어떤 곡선을 그리고 있나요?
+                </p>
+
+                <button class="primary-button" onclick="showGuide()">
+                    나의 변광성 발견하기 →
+                </button>
+
+                <button class="secondary-button" onclick="showEncyclopedia()">
+                    15종의 변광성 탐험하기
+                </button>
+
+                <p class="small-text">
+                    18 QUESTIONS · 15 VARIABLE STAR TYPES
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 검사 안내 화면 -->
+        <section id="guide-screen" class="screen">
+
+            <div class="content-panel">
+
+                <p class="eyebrow">BEFORE YOUR JOURNEY</p>
+
+                <h2>당신의 빛을 발견하기 전에</h2>
+
+                <p>
+                    변광성은 시간에 따라 관측되는 밝기가
+                    달라지는 별 또는 항성계입니다.
+                    변광의 원인과 변화 양상에 따라
+                    여러 유형으로 분류됩니다.
+                </p>
+
+                <p>
+                    My Light Curve는 변광성의 물리적 특성을
+                    일상적인 행동 특성에 비유하여
+                    천문학을 흥미롭게 탐구할 수 있도록
+                    제작한 교육용 프로그램입니다.
+                </p>
+
+                <div class="guide-info">
+
+                    <div>
+                        <strong>18</strong>
+                        <span>검사 문항</span>
+                    </div>
+
+                    <div>
+                        <strong>6</strong>
+                        <span>분류 지표</span>
+                    </div>
+
+                    <div>
+                        <strong>15</strong>
+                        <span>변광성 유형</span>
+                    </div>
+
+                </div>
+
+                <h3>어떤 특성을 비교할까요?</h3>
+
+                <p>
+                    변광성의 밝기 변화에서 착안한
+                    규칙성, 변화 속도, 진폭, 돌발성,
+                    외부 영향, 회복 속도의
+                    여섯 가지 지표를 활용합니다.
+                </p>
+
+                <p>
+                    각 변광성의 대표적인 물리적 특성을
+                    참고하여 1~5점의 교육용 모형 점수를
+                    설정했습니다.
+                    이 점수는 실제 관측 자료에서 산출한 값이나
+                    천문학적으로 공인된 분류 지표가 아닙니다.
+                </p>
+
+                <h3>결과는 어떻게 결정될까요?</h3>
+
+                <p>
+                    18개 문항의 응답을 바탕으로
+                    여섯 가지 지표의 평균 점수를 계산합니다.
+                    이를 15종의 변광성 특성 벡터와 비교하고,
+                    유클리드 거리가 가장 작은 유형을
+                    결과로 제시합니다.
+                </p>
+
+                <h3>참여 방법</h3>
+
+                <p>
+                    각 문항을 읽고 평소 자신의 행동과
+                    가장 가까운 응답을 선택해 주세요.
+                    정답이나 오답은 없습니다.
+                </p>
+
+                <p class="notice">
+                    본 프로그램은 천문학적 특성을 활용한
+                    창의적인 교육 활동이며,
+                    과학적으로 검증된 심리검사가 아닙니다.
+                    응답과 검사 결과는 사용자의 브라우저에서
+                    처리되며, 프로그램은 개인정보를
+                    별도로 수집하거나 검사 응답을
+                    서버로 전송하지 않습니다.
+                </p>
+
+                <button class="primary-button" onclick="startTest()">
+                    탐험 시작하기 →
+                </button>
+
+                <button class="secondary-button" onclick="goHome()">
+                    처음으로 돌아가기
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 검사 문항 화면 -->
+        <section id="question-screen" class="screen">
+
+            <div class="question-panel">
+
+                <div class="question-header">
+
+                    <p class="eyebrow">YOUR LIGHT CURVE</p>
+
+                    <span id="question-number"></span>
+
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-fill"></div>
+                </div>
+
+                <h2 id="question-text"></h2>
+
+                <div id="answer-options"></div>
+
+                <div class="question-navigation">
+
+                    <button
+                        id="previous-button"
+                        class="secondary-button"
+                        onclick="previousQuestion()">
+                        ← 이전 문항
+                    </button>
+
+                    <button
+                        id="next-button"
+                        class="primary-button"
+                        onclick="nextQuestion()">
+                        다음 문항
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 검사 결과 화면 -->
+        <section id="result-screen" class="screen">
+
+            <div class="result-panel">
+
+                <p class="eyebrow">YOUR STELLAR IDENTITY</p>
+
+                <p>당신과 닮은 변광성은</p>
+
+                <div id="result-star" aria-hidden="true"></div>
+
+                <span id="result-category"></span>
+
+                <h1 id="result-name"></h1>
+
+                <p id="result-english"></p>
+
+                <h2 id="result-subtitle"></h2>
+
+                <div class="information-card">
+
+                    <h3>✦ 당신의 빛</h3>
+
+                    <p id="result-personality"></p>
+
+                </div>
+
+                <div class="information-card">
+
+                    <h3>✦ 당신의 특성 벡터</h3>
+
+                    <p class="small-text">
+                        6가지 지표에 대한 응답의 평균 점수입니다.
+                        각 지표는 1~5점의 범위를 가집니다.
+                    </p>
+
+                    <div id="profile-chart"></div>
+
+                </div>
+
+                <div class="information-card">
+
+                    <h3>✦ 별의 과학</h3>
+
+                    <h4>변광의 물리적 원인</h4>
+                    <p id="result-mechanism"></p>
+
+                    <h4>밝기 변화의 특징</h4>
+                    <p id="result-pattern"></p>
+
+                    <h4>대표 천체</h4>
+                    <p id="result-example"></p>
+
+                </div>
+
+                <div class="information-card">
+
+                    <h3>✦ LIGHT CURVE</h3>
+
+                    <p>변광성의 모식 광도곡선</p>
+
+                    <div id="light-curve"></div>
+
+                    <p id="curve-description" class="small-text"></p>
+
+                </div>
+
+                <p class="notice">
+                    검사 결과는 변광성의 특성을 행동에 비유한
+                    교육용 분류 결과입니다.
+                    개인의 성격이나 능력을 평가하지 않습니다.
+                </p>
+
+                <button class="primary-button" onclick="showEncyclopedia()">
+                    다른 변광성 탐험하기 →
+                </button>
+
+                <button class="secondary-button" onclick="startTest()">
+                    다시 검사하기
+                </button>
+
+                <button class="secondary-button" onclick="goHome()">
+                    처음으로 돌아가기
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 변광성 도감 -->
+        <section id="encyclopedia-screen" class="screen">
+
+            <div class="encyclopedia-panel">
+
+                <p class="eyebrow">VARIABLE STAR ATLAS</p>
+
+                <h1>변광성 도감</h1>
+
+                <p>
+                    서로 다른 물리적 원리와 리듬으로
+                    빛나는 15종의 변광성을 만나 보세요.
+                </p>
+
+                <p class="small-text">
+                    각 유형의 물리적 구조, 변광 원리,
+                    관련 물리 법칙, 모식 광도곡선과
+                    천문학적 연구 가치를 탐구할 수 있습니다.
+                </p>
+
+                <div id="star-list"></div>
+
+                <button class="secondary-button" onclick="backToResult()">
+                    검사 결과로 돌아가기
+                </button>
+
+                <button class="secondary-button" onclick="goHome()">
+                    처음으로 돌아가기
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 개별 변광성 상세 화면 -->
+        <section id="detail-screen" class="screen">
+
+            <div class="content-panel">
+
+                <p class="eyebrow">STELLAR ARCHIVE</p>
+
+                <div id="detail-content"></div>
+
+                <div class="information-card">
+
+                    <h3>✦ LIGHT CURVE</h3>
+
+                    <p>변광성의 모식 광도곡선</p>
+
+                    <div id="detail-light-curve"></div>
+
+                    <p id="detail-curve-description"
+                       class="small-text"></p>
+
+                </div>
+
+                <button class="primary-button" onclick="showEncyclopedia()">
+                    ← 변광성 도감으로 돌아가기
+                </button>
+
+                <button class="secondary-button" onclick="goHome()">
+                    처음으로 돌아가기
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <p>✦ MY LIGHT CURVE ✦</p>
+
+        <p>
+            An Interactive Astronomy Education Project
+        </p>
+
+        <p>
+            변광성의 물리적 특성과 모식 광도곡선을 활용한
+            참여형 천문학 교육 프로그램
+        </p>
+
+    </footer>
+
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="science.js"></script>
+
+</body>
+</html>
+
